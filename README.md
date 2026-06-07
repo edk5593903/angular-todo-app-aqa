@@ -18,6 +18,13 @@ The project uses **Page Object Pattern** to separate business scenarios from low
 - **`tests/*.spec.ts`** — describe business behavior, not implementation details. Each spec reads like a user story.
 - **`tests/utils/test-data.ts`** — centralised test data, no "magic strings" scattered across spec files.
 
+### Testing approach
+
+- Locators: preference for semantic selectors (`getByRole`, `getByPlaceholder`, `getByText`) before CSS/XPath to keep tests closer to real user behaviour.
+- Async handling: no fixed `waitForTimeout`, all waits are tied to UI state (element visibility, text change) or network activity.
+- Network mocking: happy-path tests run against the real JSONPlaceholder API, while edge-case scenarios use `page.route()` intercepts to simulate delays and non-persistent behaviour.
+- Scope of automation: only stable, business-critical flows are automated; exploratory and highly unstable flows are left for manual testing
+
 ### Test grouping strategy
 
 | Spec file | What it covers |
