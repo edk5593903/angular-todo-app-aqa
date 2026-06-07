@@ -1,0 +1,19 @@
+{
+  "name": "angular-todo-app-aqa",
+  "version": "1.0.0",
+  "description": "Playwright E2E test project for IndigoSoft AQA assignment — Angular Todo App",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:create": "playwright test todo-create",
+    "test:filter": "playwright test todo-filter",
+    "test:edit-delete": "playwright test todo-edit-delete",
+    "test:api-edge": "playwright test todo-api-edge",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}
